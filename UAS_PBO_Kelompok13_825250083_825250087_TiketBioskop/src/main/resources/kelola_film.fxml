@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ScrollPane?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="main.java.controller.FilmController"
+            fitToWidth="true"
+            fitToHeight="false"
+            stylesheets="@css/style.css">
+
+    <VBox spacing="15"
+          styleClass="root">
+
+        <Label text="BIOSKOP III"
+               styleClass="judul"/>
+
+        <Label text="KELOLA FILM DAN JADWAL TAYANG"
+               styleClass="subjudul"/>
+
+        <!-- BAGIAN DATA FILM -->
+
+        <HBox spacing="20"
+              alignment="TOP_LEFT">
+
+            <VBox spacing="12"
+                  prefWidth="330"
+                  styleClass="form-container">
+
+                <Label text="FORM DATA FILM"
+                       styleClass="section-title"/>
+
+                <Label text="Judul Film"/>
+
+                <TextField fx:id="txtJudul"
+                           promptText="Masukkan judul film"/>
+
+                <Label text="Studio"/>
+
+                <TextField fx:id="txtStudio"
+                           promptText="Contoh: Studio 1"/>
+
+                <Label text="Harga Tiket"/>
+
+                <TextField fx:id="txtHarga"
+                           promptText="Masukkan harga tiket"/>
+
+                <Button text="TAMBAH FILM"
+                        onAction="#handleTambah"
+                        styleClass="button-primary"
+                        maxWidth="Infinity"/>
+
+                <Button text="SIMPAN PERUBAHAN"
+                        onAction="#handleEdit"
+                        styleClass="button-primary"
+                        maxWidth="Infinity"/>
+
+                <Button text="HAPUS FILM"
+                        onAction="#handleHapus"
+                        styleClass="button-secondary"
+                        maxWidth="Infinity"/>
+
+                <Button text="RESET FORM FILM"
+                        onAction="#handleReset"
+                        styleClass="button-secondary"
+                        maxWidth="Infinity"/>
+
+            </VBox>
+
+            <VBox spacing="12"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="DAFTAR FILM"
+                       styleClass="section-title"/>
+
+                <Label text="Pilih film pada tabel untuk mengedit, menghapus, atau mengatur jadwal tayangnya."
+                       wrapText="true"/>
+
+                <TableView fx:id="tabelFilm"
+                           prefHeight="300"
+                           VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="colID"
+                                     text="ID"
+                                     prefWidth="55"/>
+
+                        <TableColumn fx:id="colJudul"
+                                     text="Judul Film"
+                                     prefWidth="230"/>
+
+                        <TableColumn fx:id="colStudio"
+                                     text="Studio"
+                                     prefWidth="130"/>
+
+                        <TableColumn fx:id="colHarga"
+                                     text="Harga"
+                                     prefWidth="150"/>
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </HBox>
+
+        <Region minHeight="5"/>
+
+        <!-- BAGIAN JADWAL TAYANG -->
+
+        <VBox spacing="12"
+              styleClass="form-container">
+
+            <Label text="KELOLA JADWAL TAYANG"
+                   styleClass="section-title"/>
+
+            <Label fx:id="lblFilmTerpilih"
+                   text="Pilih film terlebih dahulu untuk mengelola jadwal."
+                   wrapText="true"
+                   styleClass="info-label"/>
+
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT">
+
+                <VBox spacing="5"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Jam Tayang"/>
+
+                    <TextField fx:id="txtJamTayang"
+                               promptText="Format HH:mm, contoh 10:30"/>
+
+                </VBox>
+
+                <VBox spacing="5">
+
+                    <Label text="Aksi"/>
+
+                    <HBox spacing="8">
+
+                        <Button text="TAMBAH JADWAL"
+                                onAction="#handleTambahJadwal"
+                                styleClass="button-primary"/>
+
+                        <Button text="EDIT JADWAL"
+                                onAction="#handleEditJadwal"
+                                styleClass="button-primary"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="8">
+
+                <Button text="HAPUS JADWAL"
+                        onAction="#handleHapusJadwal"
+                        styleClass="button-secondary"/>
+
+                <Button text="RESET JADWAL"
+                        onAction="#handleResetJadwal"
+                        styleClass="button-secondary"/>
+
+            </HBox>
+
+            <Label text="DAFTAR JAM TAYANG"
+                   styleClass="section-title"/>
+
+            <Label text="Pilih jadwal pada tabel untuk mengedit atau menghapusnya."
+                   wrapText="true"/>
+
+            <TableView fx:id="tabelJadwal"
+                       prefHeight="220"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colJadwalID"
+                                 text="ID Jadwal"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="colJamTayang"
+                                 text="Jam Tayang"
+                                 prefWidth="250"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+
+        <!-- PESAN SISTEM -->
+
+        <Label fx:id="lblPesan"
+               wrapText="true"
+               styleClass="error-text"/>
+
+        <Button text="KEMBALI"
+                onAction="#handleKembali"
+                styleClass="button-secondary"
+                maxWidth="130"/>
+
+    </VBox>
+
+</ScrollPane>

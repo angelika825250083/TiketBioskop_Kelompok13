@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.LoginController"
+      alignment="CENTER"
+      spacing="18"
+      prefWidth="450"
+      prefHeight="430"
+      style="-fx-background-color: white;">
+
+    <padding>
+        <Insets top="35" right="35" bottom="35" left="35"/>
+    </padding>
+
+    <Label text="BIOSKOP III"
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #981d36;"/>
+
+    <Label text="LOGIN KASIR"
+           style="-fx-font-size: 16px;
+                  -fx-text-fill: #555555;"/>
+
+    <TextField fx:id="txtUsername"
+               promptText="Masukkan username"
+               prefHeight="42"
+               maxWidth="270"/>
+
+    <PasswordField fx:id="txtPassword"
+                   promptText="Masukkan password"
+                   prefHeight="42"
+                   maxWidth="270"/>
+
+    <Button text="LOGIN"
+            onAction="#handleLogin"
+            prefHeight="42"
+            maxWidth="270"
+            style="-fx-background-color: #981d36;
+                   -fx-text-fill: white;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 6;"/>
+
+    <Label fx:id="lblPesan"
+           wrapText="true"
+           maxWidth="370"
+           style="-fx-text-fill: #981d36;
+                  -fx-font-size: 12px;"/>
+
+</VBox>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.java.controller.RiwayatPenjualanController"
+      spacing="18"
+      stylesheets="@css/style.css"
+      styleClass="root">
+
+    <Label text="BIOSKOP III"
+           styleClass="judul"/>
+
+    <Label text="RIWAYAT PENJUALAN"
+           styleClass="subjudul"/>
+
+    <HBox spacing="20">
+
+        <VBox spacing="8"
+              styleClass="form-container">
+
+            <Label text="TOTAL TRANSAKSI"/>
+
+            <Label fx:id="lblJumlahTransaksi"
+                   text="0"
+                   styleClass="total-label"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              styleClass="form-container">
+
+            <Label text="TOTAL PENDAPATAN"/>
+
+            <Label fx:id="lblTotalPendapatan"
+                   text="Rp0"
+                   styleClass="total-label"/>
+
+        </VBox>
+
+    </HBox>
+
+    <Label text="DAFTAR SELURUH TRANSAKSI"
+           styleClass="section-title"/>
+
+    <TableView fx:id="tabelRiwayat"
+               prefHeight="450"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colID"
+                         text="ID Transaksi"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="colTanggal"
+                         text="Tanggal Transaksi"
+                         prefWidth="190"/>
+
+            <TableColumn fx:id="colKasir"
+                         text="Nama Kasir"
+                         prefWidth="130"/>
+
+            <TableColumn fx:id="colDetail"
+                         text="Detail Pembelian"
+                         prefWidth="430"/>
+
+            <TableColumn fx:id="colTotal"
+                         text="Total Pembayaran"
+                         prefWidth="170"/>
+
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="10">
+
+        <Button text="KEMBALI"
+                onAction="#handleKembali"
+                styleClass="button-secondary"
+                maxWidth="130"/>
+
+        <Button text="REFRESH"
+                onAction="#handleRefresh"
+                styleClass="button-primary"
+                maxWidth="130"/>
+
+    </HBox>
+
+    <Label fx:id="lblPesan"
+           wrapText="true"
+           styleClass="error-text"/>
+
+</VBox>
